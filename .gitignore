@@ -10,6 +10,8 @@ venv/
 node_modules/
 runs/
 
+
+echo ".claude/" >> .gitignore
 # demo_snapshots/ is intentionally tracked (fallback for the live demo)
 frontend_handoff.zip
 
