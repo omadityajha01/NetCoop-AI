@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetCoop AI dashboard</title>
+<link rel="stylesheet" href="/dashboard/dashboard.css">
+<script src="/dashboard/dashboard.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>NetCoop AI</h1>
+  <span class="tag">read-only dashboard · LLM explains, code decides</span>
+  <div class="controls">
+    <label>Scenario <select id="scenario"></select></label>
+    <label><input type="checkbox" id="external" checked> external agents</label>
+    <label>Speed <select id="speed">
+      <option value="1" selected>1×</option><option value="2">2×</option><option value="0">instant</option>
+    </select></label>
+    <button id="run" type="button">Run scenario</button>
+    <button id="replay" type="button" class="ghost" title="replay the current run from its event log">Replay</button>
+    <label>Past runs <select id="history"><option value="">(choose)</option></select></label>
+  </div>
+</header>
+<main>
+  <section id="lanes-panel" class="panel wide">
+    <h2>Messages by agent <span id="msgcount" class="muted"></span></h2>
+    <div id="lanes"></div>
+  </section>
+  <section class="panel">
+    <h2>Topology</h2>
+    <svg id="topo" role="img" aria-label="Campus topology"></svg>
+    <div class="legend">
+      <span class="sw affected"></span>affected
+      <span class="sw evidence"></span>evidence entity
+      <span class="sw normal"></span>other
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Report</h2>
+    <div id="confbar" class="confbar" aria-hidden="true"><div id="conffill" class="conffill"></div><span id="conflabel"></span></div>
+    <div id="report" class="muted">Run a scenario or pick a past run.</div>
+  </section>
+  <section class="panel">
+    <h2>Evidence</h2>
+    <table id="evidence"><thead><tr><th>metric</th><th>entity</th><th>value</th><th>interpretation</th><th>finding</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>Predictions (logged before the evidence was requested)</h2>
+    <table id="predictions"><thead><tr><th>hypothesis</th><th>signal</th><th>expected</th><th>outcome</th><th>logged at seq</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>Actions <span class="muted">(never executed; approve → policy check → dry-run plan only; the diagnosis is not changed)</span></h2>
+    <table id="actions"><thead><tr><th>id</th><th>action</th><th>decision</th></tr></thead><tbody></tbody></table>
+    <h3>Blocked by policy</h3>
+    <table id="blocked"><thead><tr><th>id</th><th>action</th><th>rule</th><th>reason</th><th>decision</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>Normalization log</h2>
+    <div id="normsummary"></div>
+    <h3>Raw → canonical</h3>
+    <div class="scrollbox"><table id="transforms"><thead><tr><th>step</th><th>raw → canonical</th><th>why</th></tr></thead><tbody></tbody></table></div>
+    <h3>Quarantined</h3>
+    <table id="quarantine"><thead><tr><th>code</th><th>field</th><th>reason</th><th>source</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>Limitations</h2>
+    <ul id="limitations"></ul>
+  </section>
+</main>
+<footer id="status" class="muted"></footer>
+</body>
+</html>

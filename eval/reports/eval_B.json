@@ -1,0 +1,171 @@
+{
+  "n": 280,
+  "overall_accuracy": 0.904,
+  "macro_accuracy": 0.904,
+  "precision_when_diagnosed": 0.982,
+  "wrong_diagnosis_rate": 0.014,
+  "fault_to_no_fault_rate": 0.013,
+  "normal_accuracy": 0.95,
+  "false_positive_rate_normal": 0.0,
+  "insufficient_evidence_rate": 0.071,
+  "localization_accuracy": 0.995,
+  "accuracy_on_mutated_inputs": 0.893,
+  "mutated_share": 0.3,
+  "crashes": 0,
+  "mean_ms_per_incident": 53.0,
+  "per_fault": {
+    "normal": {
+      "n": 40,
+      "accuracy": 0.95,
+      "insufficient_rate": 0.05,
+      "probable_rate": 0.0
+    },
+    "congestion": {
+      "n": 40,
+      "accuracy": 0.8,
+      "insufficient_rate": 0.15,
+      "probable_rate": 0.125
+    },
+    "interface_fault": {
+      "n": 40,
+      "accuracy": 0.975,
+      "insufficient_rate": 0.025,
+      "probable_rate": 0.0
+    },
+    "device_overload": {
+      "n": 40,
+      "accuracy": 0.8,
+      "insufficient_rate": 0.125,
+      "probable_rate": 0.1
+    },
+    "weak_wifi": {
+      "n": 40,
+      "accuracy": 0.9,
+      "insufficient_rate": 0.05,
+      "probable_rate": 0.0
+    },
+    "dns_failure": {
+      "n": 40,
+      "accuracy": 0.95,
+      "insufficient_rate": 0.05,
+      "probable_rate": 0.0
+    },
+    "dhcp_failure": {
+      "n": 40,
+      "accuracy": 0.95,
+      "insufficient_rate": 0.05,
+      "probable_rate": 0.0
+    }
+  },
+  "confusion": {
+    "normal": {
+      "congestion": 0,
+      "device_overload": 0,
+      "dhcp_failure": 0,
+      "dns_failure": 0,
+      "insufficient_evidence": 2,
+      "interface_fault": 0,
+      "latency_spike": 0,
+      "no_fault_detected": 38,
+      "weak_wifi": 0
+    },
+    "congestion": {
+      "congestion": 32,
+      "device_overload": 0,
+      "dhcp_failure": 0,
+      "dns_failure": 0,
+      "insufficient_evidence": 6,
+      "interface_fault": 0,
+      "latency_spike": 1,
+      "no_fault_detected": 1,
+      "weak_wifi": 0
+    },
+    "interface_fault": {
+      "congestion": 0,
+      "device_overload": 0,
+      "dhcp_failure": 0,
+      "dns_failure": 0,
+      "insufficient_evidence": 1,
+      "interface_fault": 39,
+      "latency_spike": 0,
+      "no_fault_detected": 0,
+      "weak_wifi": 0
+    },
+    "device_overload": {
+      "congestion": 3,
+      "device_overload": 32,
+      "dhcp_failure": 0,
+      "dns_failure": 0,
+      "insufficient_evidence": 5,
+      "interface_fault": 0,
+      "latency_spike": 0,
+      "no_fault_detected": 0,
+      "weak_wifi": 0
+    },
+    "weak_wifi": {
+      "congestion": 0,
+      "device_overload": 0,
+      "dhcp_failure": 0,
+      "dns_failure": 0,
+      "insufficient_evidence": 2,
+      "interface_fault": 0,
+      "latency_spike": 0,
+      "no_fault_detected": 2,
+      "weak_wifi": 36
+    },
+    "dns_failure": {
+      "congestion": 0,
+      "device_overload": 0,
+      "dhcp_failure": 0,
+      "dns_failure": 38,
+      "insufficient_evidence": 2,
+      "interface_fault": 0,
+      "latency_spike": 0,
+      "no_fault_detected": 0,
+      "weak_wifi": 0
+    },
+    "dhcp_failure": {
+      "congestion": 0,
+      "device_overload": 0,
+      "dhcp_failure": 38,
+      "dns_failure": 0,
+      "insufficient_evidence": 2,
+      "interface_fault": 0,
+      "latency_spike": 0,
+      "no_fault_detected": 0,
+      "weak_wifi": 0
+    }
+  },
+  "calibration": [
+    {
+      "bin": "[0.50, 0.75]",
+      "n": 56,
+      "mean_confidence": 0.646,
+      "accuracy": 0.964
+    },
+    {
+      "bin": "[0.75, 0.90]",
+      "n": 73,
+      "mean_confidence": 0.829,
+      "accuracy": 0.973
+    },
+    {
+      "bin": "[0.90, 1.00]",
+      "n": 90,
+      "mean_confidence": 0.99,
+      "accuracy": 1.0
+    }
+  ],
+  "by_category": {
+    "high": {
+      "n": 163,
+      "accuracy": 0.988
+    },
+    "medium": {
+      "n": 56,
+      "accuracy": 0.964
+    }
+  },
+  "seed": 5000,
+  "wireless_agent": "node"
+}
